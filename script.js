@@ -1,4 +1,8 @@
-var tabs = [["🏠", "Սկիզբ"], ["🇮🇹", "Ֆաշիզմ"], ["🇩🇪", "Նացիզմ"], ["⚖️", "Համեմատություն"], ["🕰️", "Ժամանակագրություն"], ["🎯", "Թեստ"], ["✦", "AI օգնական"]], cur = 0;
+function flagHtml(code) {
+    return "<span class='flag-badge flag-" + code + "' aria-hidden='true'></span>";
+}
+
+var tabs = [["🏠", "Սկիզբ"], [flagHtml("it"), "Ֆաշիզմ"], [flagHtml("de"), "Նացիզմ"], ["⚖️", "Համեմատություն"], ["🕰️", "Ժամանակագրություն"], ["🎯", "Թեստ"], ["✦", "AI օգնական"]], cur = 0;
 var nav = document.getElementById("nav");
 tabs.forEach(function (n, i) { var b = document.createElement("button"); b.innerHTML = n[0] + " <span>" + n[1] + "</span>"; b.onclick = function () { show(i) }; nav.appendChild(b) });
 function show(i) {
@@ -109,8 +113,8 @@ var tlDe = [
     ["1945–1946", "Նյուրնբերգի միջազգային ռազմական տրիբունալը (նոյեմբերի 20, 1945 – հոկտեմբերի 1, 1946) դատապարտում է նացիստական առաջնորդներին։"]];
 
 var tm = "it", tf = document.getElementById("tlf");
-[["it", "🇮🇹 Ֆաշիզմ (Իտալիա)"], ["de", "🇩🇪 Նացիզմ (Գերմանիա)"]].forEach(function (f) {
-    var b = document.createElement("button"); b.textContent = f[1]; if (f[0] === "it") b.classList.add("on");
+[["it", flagHtml("it") + " Ֆաշիզմ (Իտալիա)"], ["de", flagHtml("de") + " Նացիզմ (Գերմանիա)"]].forEach(function (f) {
+    var b = document.createElement("button"); b.innerHTML = f[1]; if (f[0] === "it") b.classList.add("on");
     b.onclick = function () { tm = f[0]; tf.querySelectorAll("button").forEach(function (x) { x.classList.remove("on") }); b.classList.add("on"); drawTl() }; tf.appendChild(b)
 });
 function drawTl() {
